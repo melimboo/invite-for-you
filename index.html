@@ -4,9 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Новогоднее приглашение</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
     <style>
         :root {
-            --bg-color: #2b1d16;
+            --bg-top: #1c1311;
+            --bg-bottom: #332018;
             --card-bg: #f4ebd8;
             --card-border: #8c2d19;
             --text-main: #2c221e;
@@ -22,11 +27,12 @@
         }
 
         body {
-            background: radial-gradient(circle at 50% 25%, #4a3225 0%, #2b1d16 55%, #1a100c 100%);
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
             color: var(--text-main);
-            font-family: 'Courier New', Courier, monospace;
+            font-family: 'Courier Prime', monospace;
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             padding: 20px 20px 95px 20px;
@@ -34,18 +40,19 @@
             position: relative;
         }
 
-        .bg-stars {
+        .stars {
             position: fixed;
             inset: 0;
             background-image: 
-                radial-gradient(1.5px 1.5px at 12% 18%, rgba(244, 235, 216, 0.55) 50%, transparent 100%),
-                radial-gradient(2px 2px at 28% 8%, rgba(197, 155, 39, 0.55) 50%, transparent 100%),
-                radial-gradient(1px 1px at 45% 22%, rgba(244, 235, 216, 0.45) 50%, transparent 100%),
-                radial-gradient(2px 2px at 68% 12%, rgba(244, 235, 216, 0.5) 50%, transparent 100%),
-                radial-gradient(1.5px 1.5px at 84% 25%, rgba(197, 155, 39, 0.5) 50%, transparent 100%),
-                radial-gradient(1px 1px at 92% 10%, rgba(244, 235, 216, 0.45) 50%, transparent 100%);
-            z-index: 0;
+                radial-gradient(1.5px 1.5px at 15% 20%, rgba(244, 235, 216, 0.45) 50%, transparent 100%),
+                radial-gradient(1px 1px at 35% 12%, rgba(197, 155, 39, 0.5) 50%, transparent 100%),
+                radial-gradient(2px 2px at 65% 18%, rgba(244, 235, 216, 0.35) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 85% 28%, rgba(197, 155, 39, 0.45) 50%, transparent 100%),
+                radial-gradient(1px 1px at 22% 45%, rgba(244, 235, 216, 0.3) 50%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 78% 52%, rgba(244, 235, 216, 0.35) 50%, transparent 100%);
+            background-size: 350px 350px;
             pointer-events: none;
+            z-index: 0;
         }
 
         .snowdrifts {
@@ -56,107 +63,98 @@
             height: 150px;
             z-index: 1;
             pointer-events: none;
-            overflow: hidden;
-        }
-
-        .snowdrifts svg {
-            width: 100%;
-            height: 100%;
-            display: block;
         }
 
         .snowflake {
             position: fixed;
             top: -20px;
-            color: #ffffff;
-            text-shadow: 0 0 4px rgba(140, 45, 25, 0.35), 0 0 8px rgba(255, 255, 255, 0.8);
-            font-size: 1em;
+            color: #fff;
             user-select: none;
-            z-index: 10;
+            z-index: 20;
             pointer-events: none;
             animation: fall linear forwards;
-            opacity: 0.85;
+            text-shadow: 0 1px 3px rgba(44, 34, 30, 0.35);
         }
 
         @keyframes fall {
-            to {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
                 transform: translateY(105vh) rotate(360deg);
             }
         }
 
+        .scene-wrapper {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+            z-index: 5;
+        }
+
         .postcard {
             background-color: var(--card-bg);
-            max-width: 500px;
             width: 100%;
             border-radius: 8px;
             padding: 30px 25px;
-            box-shadow: 0 18px 40px rgba(0,0,0,0.6), inset 0 0 40px rgba(197, 155, 39, 0.15);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.55), inset 0 0 40px rgba(197, 155, 39, 0.15);
             border: 3px double var(--card-border);
             position: relative;
-            z-index: 2;
             text-align: center;
             overflow: hidden;
         }
 
-        /* Изящные векторные снежинки точь-в-точь как на референсе */
         .card-watermark {
             position: absolute;
-            color: #8c2d19;
-            opacity: 0.085;
-            user-select: none;
+            color: var(--card-border);
+            opacity: 0.08;
             pointer-events: none;
             z-index: 0;
         }
 
-        .card-watermark svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-
         .wm-top-left {
-            top: -24px;
-            left: -24px;
-            width: 165px;
-            height: 165px;
-            transform: rotate(-12deg);
+            top: -55px;
+            left: -55px;
+            width: 210px;
+            height: 210px;
+            transform: rotate(-15deg);
         }
 
         .wm-bottom-right {
-            bottom: -22px;
-            right: -18px;
-            width: 155px;
-            height: 155px;
-            transform: rotate(10deg);
+            bottom: -45px;
+            right: -35px;
+            width: 195px;
+            height: 195px;
+            transform: rotate(12deg);
         }
 
-        .wm-bottom-mid {
-            bottom: 102px;
-            right: 68px;
-            width: 78px;
-            height: 78px;
-            opacity: 0.075;
-            transform: rotate(-18deg);
+        .wm-mid-right {
+            bottom: 75px;
+            right: 55px;
+            width: 115px;
+            height: 115px;
+            transform: rotate(-22deg);
         }
 
-        #main-screen, #success-screen {
+        #main-screen, #success-screen, #secret-video-screen {
             position: relative;
-            z-index: 1;
+            z-index: 2;
         }
 
         .stamp {
             position: absolute;
-            top: 15px;
-            right: 15px;
+            top: -12px;
+            right: -8px;
             border: 2px dashed var(--accent-red);
             color: var(--accent-red);
             padding: 4px 8px;
             font-size: 0.75rem;
             font-weight: bold;
             transform: rotate(8deg);
-            opacity: 0.8;
+            opacity: 0.85;
             text-transform: uppercase;
-            z-index: 2;
+            background: rgba(244, 235, 216, 0.85);
+            z-index: 3;
         }
 
         .year-badge {
@@ -172,7 +170,7 @@
         }
 
         h1 {
-            font-family: Georgia, 'Times New Roman', serif;
+            font-family: 'Playfair Display', serif;
             color: var(--accent-red);
             font-size: 2rem;
             line-height: 1.2;
@@ -187,7 +185,7 @@
         }
 
         .details-box {
-            background: rgba(197, 155, 39, 0.15);
+            background: rgba(197, 155, 39, 0.16);
             border-top: 1px dashed var(--card-border);
             border-bottom: 1px dashed var(--card-border);
             padding: 15px;
@@ -240,7 +238,7 @@
         }
 
         button {
-            font-family: 'Courier New', Courier, monospace;
+            font-family: 'Courier Prime', monospace;
             font-size: 1rem;
             font-weight: bold;
             padding: 12px 24px;
@@ -268,7 +266,7 @@
             position: relative;
         }
 
-        .success-screen {
+        .success-screen, .secret-video-screen {
             display: none;
             animation: fadeIn 0.6s ease;
         }
@@ -276,7 +274,7 @@
         .menu-options {
             text-align: left;
             margin: 15px 0;
-            background: #fff;
+            background: rgba(255, 255, 255, 0.9);
             padding: 15px;
             border-radius: 6px;
             border: 1px solid #d6c7b2;
@@ -296,6 +294,406 @@
             box-shadow: 0 4px 0 #7a1515;
         }
 
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #7a1515;
+        }
+
+        /* Статус "Скопировано!" на коричневом фоне под открыткой */
+        .copy-toast-below {
+            display: none;
+            margin-top: 16px;
+            text-align: center;
+            color: var(--card-bg);
+            font-size: 0.95rem;
+            font-weight: bold;
+            background: rgba(28, 19, 17, 0.65);
+            border: 1px dashed var(--gold);
+            padding: 8px 18px;
+            border-radius: 20px;
+            z-index: 6;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            animation: fadeIn 0.4s ease;
+        }
+
+        .copy-toast-below.visible {
+            display: inline-block;
+        }
+
+        /* 3-я страница: 4 ячейки для кода + область под видео */
+        .code-cells {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin: 18px 0 12px 0;
+        }
+
+        .code-cell {
+            width: 64px;
+            height: 70px;
+            background: #fffdf9;
+            border: 2.5px solid var(--card-border);
+            border-radius: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-red);
+            text-align: center;
+            text-transform: uppercase;
+            box-shadow: inset 0 2px 6px rgba(44, 34, 30, 0.12), 0 4px 0 #d6c7b2;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        .code-cell:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.35), 0 4px 0 #c59b27;
+            transform: translateY(-2px);
+        }
+
+        .code-cell.correct {
+            border-color: var(--accent-green);
+            background: #eef7f2;
+            color: var(--accent-green);
+            box-shadow: 0 4px 0 #1b3829;
+        }
+
+        .code-cell.shake {
+            animation: shakeCell 0.45s ease;
+            border-color: var(--accent-red);
+            background: #fff0ee;
+        }
+
+        @keyframes shakeCell {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .code-feedback {
+            min-height: 24px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--accent-red);
+            margin-bottom: 14px;
+        }
+
+        .code-feedback.success-msg {
+            color: var(--accent-green);
+        }
+
+        .video-slot {
+            width: 100%;
+            min-height: 220px;
+            background: rgba(197, 155, 39, 0.14);
+            border: 2px dashed var(--card-border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .video-placeholder {
+            padding: 25px 15px;
+            color: #6b584c;
+            font-size: 0.92rem;
+        }
+
+        .video-placeholder span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .video-player-wrap {
+            display: none;
+            width: 100%;
+            background: #1c1311;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .video-player-wrap.unlocked {
+            display: block;
+        }
+
+        .video-player-wrap video {
+            width: 100%;
+            max-height: 320px;
+            display: block;
+            background: #000;
+        }
+
+        @media (max-width: 420px) {
+            .code-cells {
+                gap: 9px;
+            }
+            .code-cell {
+                width: 54px;
+                height: 62px;
+                font-size: 1.7rem;
+            }
+        }
+
+        /* Зона секретного письма сбоку и всплывающего облачка */
+        .letter-anchor {
+            display: none;
+            position: absolute;
+            right: -78px;
+            top: 44%;
+            width: 64px;
+            height: 64px;
+            z-index: 30;
+        }
+
+        .letter-anchor.visible {
+            display: block;
+        }
+
+        .secret-letter-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.45), 0 0 0 4px rgba(197, 155, 39, 0.22);
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            animation: popAppear 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, gentleFloat 2.8s ease-in-out 0.7s infinite;
+        }
+
+        .secret-letter-btn:hover {
+            transform: scale(1.08) rotate(-4deg);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.55), 0 0 15px rgba(197, 155, 39, 0.6);
+        }
+
+        .secret-letter-btn .env-icon {
+            font-size: 1.65rem;
+            line-height: 1;
+        }
+
+        .secret-letter-btn .env-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1.5px solid var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .secret-letter-hint {
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-red);
+            color: var(--card-bg);
+            font-size: 0.62rem;
+            padding: 2px 6px;
+            border-radius: 8px;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            transition: opacity 0.2s;
+        }
+
+        .letter-anchor.open .secret-letter-hint {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .speech-bubble {
+            position: absolute;
+            bottom: 72px;
+            left: 28px;
+            width: 345px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 2.5px solid var(--card-border);
+            border-radius: 10px;
+            padding: 15px 16px 14px 16px;
+            box-shadow: 0 14px 32px rgba(0,0,0,0.55), inset 0 0 20px rgba(197, 155, 39, 0.18);
+            text-align: left;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            z-index: 40;
+            opacity: 0;
+            visibility: hidden;
+            transform-origin: bottom left;
+            transform: scale(0.4) translate(-12px, 12px);
+            transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0.32s;
+        }
+
+        .letter-anchor.open .speech-bubble {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translate(0, 0);
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -22px;
+            left: 8px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 22px 24px 0 0;
+            border-color: var(--card-border) transparent transparent transparent;
+            transform: skewX(-24deg);
+            transform-origin: top left;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -17px;
+            left: 10px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 18px 20px 0 0;
+            border-color: var(--card-bg) transparent transparent transparent;
+            transform: skewX(-24deg);
+            transform-origin: top left;
+        }
+
+        .bubble-close {
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: transparent;
+            color: var(--accent-red);
+            font-size: 1rem;
+            line-height: 1;
+            padding: 2px 5px;
+            box-shadow: none;
+            opacity: 0.7;
+        }
+
+        .bubble-close:hover {
+            opacity: 1;
+            transform: scale(1.15);
+            box-shadow: none;
+        }
+
+        .bubble-text {
+            padding-right: 12px;
+        }
+
+        .nowrap-year {
+            white-space: nowrap;
+        }
+
+        @media (max-width: 1250px) {
+            .speech-bubble {
+                left: auto;
+                right: 28px;
+                transform-origin: bottom right;
+                transform: scale(0.4) translate(12px, 12px);
+            }
+            .speech-bubble::before {
+                left: auto;
+                right: 8px;
+                border-width: 22px 0 0 24px;
+                border-color: var(--card-border) transparent transparent transparent;
+                transform: skewX(24deg);
+                transform-origin: top right;
+            }
+            .speech-bubble::after {
+                left: auto;
+                right: 10px;
+                border-width: 18px 0 0 20px;
+                border-color: var(--card-bg) transparent transparent transparent;
+                transform: skewX(24deg);
+                transform-origin: top right;
+            }
+        }
+
+        @media (max-width: 660px) {
+            .letter-anchor {
+                right: 12px;
+                top: -28px;
+                width: 56px;
+                height: 56px;
+            }
+            .secret-letter-btn {
+                width: 56px;
+                height: 56px;
+            }
+            .secret-letter-btn .env-icon {
+                font-size: 1.45rem;
+            }
+            .secret-letter-hint {
+                bottom: auto;
+                top: -20px;
+            }
+            .speech-bubble {
+                bottom: auto;
+                top: 68px;
+                right: 0;
+                width: 315px;
+                max-width: calc(100vw - 44px);
+                transform-origin: top right;
+                transform: scale(0.4) translate(10px, -10px);
+            }
+            .speech-bubble::before {
+                bottom: auto;
+                top: -20px;
+                right: 16px;
+                border-width: 0 0 20px 22px;
+                border-color: transparent transparent var(--card-border) transparent;
+                transform: skewX(-20deg);
+                transform-origin: bottom right;
+            }
+            .speech-bubble::after {
+                bottom: auto;
+                top: -15px;
+                right: 18px;
+                border-width: 0 0 16px 18px;
+                border-color: transparent transparent var(--card-bg) transparent;
+                transform: skewX(-20deg);
+                transform-origin: bottom right;
+            }
+        }
+
+        @keyframes popAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-25deg);
+            }
+            70% {
+                opacity: 1;
+                transform: scale(1.15) rotate(6deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(3deg); }
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: scale(0.95); }
             to { opacity: 1; transform: scale(1); }
@@ -304,210 +702,305 @@
 </head>
 <body>
 
-    <div class="bg-stars"></div>
+    <div class="stars"></div>
 
-    <!-- Ретро-сугробы и силуэты ёлочек внизу экрана -->
-    <div class="snowdrifts">
-        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path fill="#cbbba0" d="M0,95 C260,35 520,130 820,75 C1090,25 1290,85 1440,65 L1440,160 L0,160 Z"/>
-            
-            <g fill="#254736">
-                <polygon points="145,52 128,88 162,88"/>
-                <polygon points="145,38 132,68 158,68"/>
-                <polygon points="182,64 170,92 194,92"/>
-                <polygon points="182,53 173,75 191,75"/>
-                
-                <polygon points="1270,46 1252,85 1288,85"/>
-                <polygon points="1270,32 1256,64 1284,64"/>
-                <polygon points="1312,60 1299,88 1325,88"/>
+    <svg class="snowdrifts" viewBox="0 0 1440 180" preserveAspectRatio="none">
+        <path fill="#b8a894" opacity="0.45" d="M0,110 C320,40 520,145 860,85 C1140,35 1300,115 1440,75 L1440,180 L0,180 Z"></path>
+        <g fill="#233b2e" opacity="0.85">
+            <polygon points="85,115 65,150 105,150" />
+            <polygon points="85,95 68,125 102,125" />
+            <polygon points="130,122 115,152 145,152" />
+            <polygon points="130,106 118,132 142,132" />
+            <polygon points="1340,108 1318,148 1362,148" />
+            <polygon points="1340,86 1322,120 1358,120" />
+        </g>
+        <path fill="#dfd3be" opacity="0.8" d="M0,135 C280,175 640,75 1020,130 C1220,158 1350,110 1440,125 L1440,180 L0,180 Z"></path>
+        <path fill="#f4ebd8" d="M0,150 C360,110 720,185 1120,135 C1280,115 1380,145 1440,140 L1440,180 L0,180 Z"></path>
+    </svg>
+
+    <svg width="0" height="0" style="position:absolute">
+        <defs>
+            <g id="ornate-snowflake" stroke="currentColor" stroke-linecap="round" fill="none">
+                <g stroke-width="2.2">
+                    <line x1="0" y1="-88" x2="0" y2="88" />
+                    <line x1="-76.2" y1="-44" x2="76.2" y2="44" />
+                    <line x1="-76.2" y1="44" x2="76.2" y2="-44" />
+                </g>
+                <g stroke-width="1.6">
+                    <polyline points="-12,-70 0,-56 12,-70" />
+                    <polyline points="-18,-50 0,-32 18,-50" />
+                    <polyline points="-10,-26 0,-15 10,-26" />
+                    <polyline points="-12,70 0,56 12,70" />
+                    <polyline points="-18,50 0,32 18,50" />
+                    <polyline points="-10,26 0,15 10,26" />
+                    <g transform="rotate(60)">
+                        <polyline points="-12,-70 0,-56 12,-70" />
+                        <polyline points="-18,-50 0,-32 18,-50" />
+                        <polyline points="-10,-26 0,-15 10,-26" />
+                        <polyline points="-12,70 0,56 12,70" />
+                        <polyline points="-18,50 0,32 18,50" />
+                        <polyline points="-10,26 0,15 10,26" />
+                    </g>
+                    <g transform="rotate(120)">
+                        <polyline points="-12,-70 0,-56 12,-70" />
+                        <polyline points="-18,-50 0,-32 18,-50" />
+                        <polyline points="-10,-26 0,-15 10,-26" />
+                        <polyline points="-12,70 0,56 12,70" />
+                        <polyline points="-18,50 0,32 18,50" />
+                        <polyline points="-10,26 0,15 10,26" />
+                    </g>
+                </g>
+                <polygon points="0,-16 14,-8 14,8 0,16 -14,8 -14,-8" stroke-width="1.5" />
             </g>
+        </defs>
+    </svg>
 
-            <path fill="#e3d5be" d="M0,115 C320,155 610,60 950,105 C1190,135 1330,90 1440,105 L1440,160 L0,160 Z"/>
-            <path fill="#f4ebd8" d="M0,130 C210,95 460,150 760,120 C1040,92 1260,145 1440,118 L1440,160 L0,160 Z"/>
-        </svg>
+    <div class="scene-wrapper">
+        <!-- Значок письма сбоку (остаётся на 2-й и 3-й страницах) -->
+        <div class="letter-anchor" id="letter-anchor">
+            <div class="speech-bubble" id="speech-bubble">
+                <button class="bubble-close" onclick="toggleSecretLetter(event)" title="Свернуть">✕</button>
+                <div class="bubble-text">
+                    я очень рада, что в этом году встретила тебя, но он заканчивается, и я решительно готова забрать тебя с собой в новый <span class="nowrap-year">2027❤️</span>
+                </div>
+            </div>
+
+            <button class="secret-letter-btn" id="secret-letter-btn" onclick="toggleSecretLetter(event)" title="Секретное письмо">
+                <span class="env-badge">1</span>
+                <span class="env-icon">💌</span>
+                <span class="secret-letter-hint">тебе письмо</span>
+            </button>
+        </div>
+
+        <div class="postcard">
+            <svg class="card-watermark wm-top-left" viewBox="-100 -100 200 200">
+                <use href="#ornate-snowflake" />
+            </svg>
+            <svg class="card-watermark wm-bottom-right" viewBox="-100 -100 200 200">
+                <use href="#ornate-snowflake" />
+            </svg>
+            <svg class="card-watermark wm-mid-right" viewBox="-100 -100 200 200">
+                <use href="#ornate-snowflake" />
+            </svg>
+            
+            <!-- 1-я страница -->
+            <div id="main-screen">
+                <div class="stamp" id="ui-stamp">Новогодняя почта</div>
+                <div class="year-badge" id="ui-badge">31 ДЕКАБРЯ • 2026</div>
+                <h1 id="ui-title">Приглашение на самый тёплый Новый год!</h1>
+                <p class="message" id="ui-text">Привет! Совсем скоро бой курантов, запах мандаринов и бенгальские огни.
+
+Очень хочу провести эту ночь с тобой, играть и просто быть рядом.</p>
+
+                <div class="details-box">
+                    <p><strong>📅 Когда:</strong> <span id="ui-date">31 декабря в 21:00</span></p>
+                    <p><strong>📍 Где:</strong> <span id="ui-place">За компьютером</span></p>
+                    <p><strong>👔 Дресс-код:</strong> <span id="ui-dress">Твоя мордашка, тёплые носки и хорошее настроение</span></p>
+                </div>
+
+                <div class="timer" id="timer">
+                    <div class="timer-item"><span id="days">00</span><small>дней</small></div>
+                    <div class="timer-item"><span id="hours">00</span><small>часов</small></div>
+                    <div class="timer-item"><span id="minutes">00</span><small>мин</small></div>
+                    <div class="timer-item"><span id="seconds">00</span><small>сек</small></div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn-yes" id="btn-yes" onclick="acceptInvite()">Конечно, я приду! 🥂</button>
+                    <button class="btn-no" id="btn-no" onmouseover="moveButton()" onclick="moveButton()">Не смогу...</button>
+                </div>
+            </div>
+
+            <!-- 2-я страница -->
+            <div id="success-screen" class="success-screen">
+                <div class="stamp">ПОДТВЕРЖДЕНО</div>
+                <div class="year-badge">УРА! ДОГОВОРИЛИСЬ</div>
+                <h1 id="ui-success-title">Официально подтверждено!</h1>
+                <p class="message" id="ui-success-text">Жду тебя с нетерпением! Чтобы подготовка прошла идеально, отметь свои пожелания:</p>
+                
+                <div class="menu-options" id="ui-options-container">
+                    <p style="margin-bottom: 10px; font-weight: bold;">Выбери, что обязательно должно быть на столе:</p>
+                    <label><input type="checkbox" value="Тазик оливье 🥗"> Тазик оливье 🥗</label>
+                    <label><input type="checkbox" value="Мандарины без косточек 🍊"> Мандарины без косточек 🍊</label>
+                    <label><input type="checkbox" value="Все ушастые и хвостатые 🐾"> Все ушастые и хвостатые 🐾</label>
+                    <label><input type="checkbox" value="КакАо какаО ☕"> КакАо какаО ☕</label>
+                </div>
+
+                <button class="copy-btn" onclick="copyChoice()">Скопировать ответ для отправки 💌</button>
+            </div>
+
+            <!-- 3-я страница: Секретный код из 4 букв и видео -->
+            <div id="secret-video-screen" class="secret-video-screen">
+                <div class="stamp">СЕКРЕТНЫЙ КОД</div>
+                <div class="year-badge">ЕЩЁ ОДИН СЮРПРИЗ</div>
+                <h1>Введи тайное слово</h1>
+                <p class="message" style="margin-bottom: 8px;">Впиши 4 заветные буквы в ячейки ниже, чтобы открыть видеопослание:</p>
+
+                <div class="code-cells" id="code-cells">
+                    <input type="text" class="code-cell" maxlength="1" autocomplete="off" aria-label="Буква 1">
+                    <input type="text" class="code-cell" maxlength="1" autocomplete="off" aria-label="Буква 2">
+                    <input type="text" class="code-cell" maxlength="1" autocomplete="off" aria-label="Буква 3">
+                    <input type="text" class="code-cell" maxlength="1" autocomplete="off" aria-label="Буква 4">
+                </div>
+
+                <div class="code-feedback" id="code-feedback"></div>
+
+                <div class="video-slot" id="video-slot">
+                    <div class="video-placeholder" id="video-placeholder">
+                        <span>🔒</span>
+                        Видео появится здесь, когда сложится правильное слово
+                    </div>
+                    <div class="video-player-wrap" id="video-player-wrap">
+                        <!-- 👇 ВМЕСТО video.mp4 ВПИШИТЕ ИМЯ ВАШЕГО ФАЙЛА С ВИДЕО (ЕСЛИ ОНО ЗАГРУЖЕНО НА GITHUB) 👇 -->
+                        <video id="secret-video" controls playsinline preload="metadata">
+                            <source src="video.mp4" type="video/mp4">
+                            Ваш браузер не поддерживает воспроизведение видео.
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="postcard">
-        <!-- Изящные тонкие снежинки как на референсе (строго внутри открытки) -->
-        <div class="card-watermark wm-top-left">
-            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <g transform="translate(60,60)">
-                    <g id="arm-main">
-                        <line x1="0" y1="0" x2="0" y2="-52"/>
-                        <polyline points="-8,-42 0,-34 8,-42"/>
-                        <polyline points="-12,-31 0,-19 12,-31"/>
-                        <polyline points="-7,-17 0,-10 7,-17"/>
-                        <line x1="0" y1="-26" x2="-15" y2="-33"/>
-                        <line x1="0" y1="-26" x2="15" y2="-33"/>
-                    </g>
-                    <use href="#arm-main" transform="rotate(60)"/>
-                    <use href="#arm-main" transform="rotate(120)"/>
-                    <use href="#arm-main" transform="rotate(180)"/>
-                    <use href="#arm-main" transform="rotate(240)"/>
-                    <use href="#arm-main" transform="rotate(300)"/>
-                    <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5"/>
-                </g>
-            </svg>
-        </div>
-
-        <div class="card-watermark wm-bottom-mid">
-            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <g transform="translate(60,60)">
-                    <g id="arm-mid">
-                        <line x1="0" y1="0" x2="0" y2="-50"/>
-                        <polyline points="-9,-40 0,-31 9,-40"/>
-                        <polyline points="-13,-27 0,-14 13,-27"/>
-                    </g>
-                    <use href="#arm-mid" transform="rotate(60)"/>
-                    <use href="#arm-mid" transform="rotate(120)"/>
-                    <use href="#arm-mid" transform="rotate(180)"/>
-                    <use href="#arm-mid" transform="rotate(240)"/>
-                    <use href="#arm-mid" transform="rotate(300)"/>
-                </g>
-            </svg>
-        </div>
-
-        <div class="card-watermark wm-bottom-right">
-            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <g transform="translate(60,60)">
-                    <g id="arm-bot">
-                        <line x1="0" y1="0" x2="0" y2="-52"/>
-                        <polyline points="-8,-42 0,-34 8,-42"/>
-                        <polyline points="-12,-31 0,-19 12,-31"/>
-                        <polyline points="-7,-17 0,-10 7,-17"/>
-                        <line x1="0" y1="-26" x2="-15" y2="-33"/>
-                        <line x1="0" y1="-26" x2="15" y2="-33"/>
-                    </g>
-                    <use href="#arm-bot" transform="rotate(60)"/>
-                    <use href="#arm-bot" transform="rotate(120)"/>
-                    <use href="#arm-bot" transform="rotate(180)"/>
-                    <use href="#arm-bot" transform="rotate(240)"/>
-                    <use href="#arm-bot" transform="rotate(300)"/>
-                    <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5"/>
-                </g>
-            </svg>
-        </div>
-
-        <div class="stamp" id="ui-stamp"></div>
-        
-        <div id="main-screen">
-            <div class="year-badge" id="ui-badge"></div>
-            <h1 id="ui-title"></h1>
-            <p class="message" id="ui-text"></p>
-
-            <div class="details-box">
-                <p><strong>📅 Когда:</strong> <span id="ui-date"></span></p>
-                <p><strong>📍 Где:</strong> <span id="ui-place"></span></p>
-                <p><strong>👔 Дресс-код:</strong> <span id="ui-dress"></span></p>
-            </div>
-
-            <div class="timer" id="timer">
-                <div class="timer-item"><span id="days">00</span><small>дней</small></div>
-                <div class="timer-item"><span id="hours">00</span><small>часов</small></div>
-                <div class="timer-item"><span id="minutes">00</span><small>мин</small></div>
-                <div class="timer-item"><span id="seconds">00</span><small>сек</small></div>
-            </div>
-
-            <div class="buttons">
-                <button class="btn-yes" id="btn-yes" onclick="acceptInvite()"></button>
-                <button class="btn-no" id="btn-no" onmouseover="moveButton()" onclick="moveButton()"></button>
-            </div>
-        </div>
-
-        <div id="success-screen" class="success-screen">
-            <div class="year-badge">УРА! ДОГОВОРИЛИСЬ</div>
-            <h1 id="ui-success-title"></h1>
-            <p class="message" id="ui-success-text"></p>
-            
-            <div class="menu-options" id="ui-options-container">
-                <p style="margin-bottom: 10px; font-weight: bold;">Выбери, что обязательно должно быть на столе:</p>
-            </div>
-
-            <button class="copy-btn" onclick="copyChoice()">Скопировать ответ для отправки 💌</button>
-            <p id="copy-status" style="font-size: 0.85rem; color: var(--accent-green); margin-top: 8px; font-weight: bold;"></p>
-        </div>
+    <!-- Сообщение ниже открытки на коричневом фоне -->
+    <div id="copy-status" class="copy-toast-below">
+        Скопировано! Теперь просто вставь это в наш чат 😊
     </div>
 
     <script>
-        // ЗДЕСЬ МОЖНО МЕНЯТЬ ВЕСЬ ТЕКСТ (ПРОСТО РЕДАКТИРУЙТЕ В КАВЫЧКАХ)
-        const CONFIG = {
-            stamp: "Новогодняя почта",
-            badge: "31 ДЕКАБРЯ • 2026",
-            title: "Приглашение на самый тёплый Новый год!",
-            
-            // Текст приглашения (перенос строки делается символом \n)
-            text: "Привет! Совсем скоро бой курантов, запах мандаринов и бенгальские огни.\n\nОчень хочу провести эту ночь с тобой, играть, смотреть Гарри Поттера и просто быть рядом.",
-            
-            date: "31 декабря в 21:00",
-            place: "За компьютером",
-            dressCode: "Твоя мордашка, тёплые носки и хорошее настроение",
-            
-            btnYes: "Конечно, я приду! 🥂",
-            btnNo: "Не смогу...",
-
-            // Что появится после нажатия на кнопку Да
-            successTitle: "Официально подтверждено!",
-            successText: "Жду тебя с нетерпением! Чтобы подготовка прошла идеально, отметь свои пожелания:",
-            
-            // Список вариантов на выбор
-            foodOptions: [
-                "Тазик оливье 🥗",
-                "Мандарины без косточек 🍊",
-                "Гарри Поттер ⚡",
-                "Все ушастые и хвостатые 🐾",
-                "КакАо какаО ☕"
-            ],
-
-            // Дата для обратного отсчёта (Год-Месяц-ДеньTЧасы:Минуты:Секунды)
-            countdownTarget: "2027-01-01T00:00:00"
-        };
-
-        // ДАЛЬШЕ НИЧЕГО МЕНЯТЬ НЕ НУЖНО
-        document.getElementById('ui-stamp').innerText = CONFIG.stamp;
-        document.getElementById('ui-badge').innerText = CONFIG.badge;
-        document.getElementById('ui-title').innerText = CONFIG.title;
-        document.getElementById('ui-text').innerText = CONFIG.text;
-        document.getElementById('ui-date').innerText = CONFIG.date;
-        document.getElementById('ui-place').innerText = CONFIG.place;
-        document.getElementById('ui-dress').innerText = CONFIG.dressCode;
-        document.getElementById('btn-yes').innerText = CONFIG.btnYes;
-        document.getElementById('btn-no').innerText = CONFIG.btnNo;
-        document.getElementById('ui-success-title').innerText = CONFIG.successTitle;
-        document.getElementById('ui-success-text').innerText = CONFIG.successText;
-
-        const optionsContainer = document.getElementById('ui-options-container');
-        CONFIG.foodOptions.forEach((item) => {
-            const label = document.createElement('label');
-            label.innerHTML = `<input type="checkbox" value="${item}"> ${item}`;
-            optionsContainer.appendChild(label);
-        });
-
         function moveButton() {
             const btn = document.getElementById('btn-no');
-            const x = Math.random() * 160 - 80;
-            const y = Math.random() * 120 - 60;
+            const x = Math.random() * 140 - 70;
+            const y = Math.random() * 100 - 50;
             btn.style.transform = `translate(${x}px, ${y}px)`;
         }
 
         function acceptInvite() {
             document.getElementById('main-screen').style.display = 'none';
             document.getElementById('success-screen').style.display = 'block';
+            
+            setTimeout(() => {
+                document.getElementById('letter-anchor').classList.add('visible');
+            }, 450);
         }
+
+        function toggleSecretLetter(event) {
+            if (event) event.stopPropagation();
+            const anchor = document.getElementById('letter-anchor');
+            anchor.classList.toggle('open');
+            const badge = document.querySelector('.env-badge');
+            if (badge) badge.style.display = 'none';
+        }
+
+        document.addEventListener('click', function(event) {
+            const anchor = document.getElementById('letter-anchor');
+            if (anchor && anchor.classList.contains('open') && !anchor.contains(event.target)) {
+                anchor.classList.remove('open');
+            }
+        });
 
         function copyChoice() {
             const checked = Array.from(document.querySelectorAll('#ui-options-container input:checked'))
-                                 .map(cb => cb.value);
+                .map(cb => cb.value);
             let reply = "Я согласен праздновать Новый год вместе! 🎄🥂";
             if (checked.length > 0) {
                 reply += "\nМой вишлист на вечер: " + checked.join(", ");
             }
-            navigator.clipboard.writeText(reply).then(() => {
-                document.getElementById('copy-status').innerText = "Скопировано! Теперь просто вставь это в наш чат 😊";
-            });
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(reply).catch(() => {});
+            }
+
+            // Показываем плашку на коричневом фоне под открыткой
+            document.getElementById('copy-status').classList.add('visible');
+
+            // Переходим на 3-ю страницу (иконка письма остаётся на месте)
+            document.getElementById('success-screen').style.display = 'none';
+            document.getElementById('secret-video-screen').style.display = 'block';
+            
+            const firstCell = document.querySelector('.code-cell');
+            if (firstCell) {
+                setTimeout(() => firstCell.focus(), 150);
+            }
         }
 
-        const targetDate = new Date(CONFIG.countdownTarget).getTime();
-        setInterval(() => {
+        // Логика 4 ячеек для слова LOVE
+        const cells = Array.from(document.querySelectorAll('.code-cell'));
+        const feedbackEl = document.getElementById('code-feedback');
+        const SECRET_WORD = "LOVE";
+
+        function checkCodeWord() {
+            const entered = cells.map(c => c.value.trim().toUpperCase()).join('');
+            if (entered.length < 4) {
+                feedbackEl.innerText = "";
+                feedbackEl.classList.remove('success-msg');
+                cells.forEach(c => c.classList.remove('shake'));
+                return;
+            }
+
+            if (entered === SECRET_WORD) {
+                feedbackEl.innerText = "Угадал! Открываю видео ❤️";
+                feedbackEl.classList.add('success-msg');
+                cells.forEach(c => {
+                    c.classList.remove('shake');
+                    c.classList.add('correct');
+                    c.readOnly = true;
+                });
+                document.getElementById('video-placeholder').style.display = 'none';
+                const wrap = document.getElementById('video-player-wrap');
+                wrap.classList.add('unlocked');
+                const vid = document.getElementById('secret-video');
+                if (vid) {
+                    vid.play().catch(() => {});
+                }
+            } else {
+                feedbackEl.innerText = "неа, попробуй ещё раз";
+                feedbackEl.classList.remove('success-msg');
+                cells.forEach(c => {
+                    c.classList.remove('shake');
+                    void c.offsetWidth;
+                    c.classList.add('shake');
+                });
+            }
+        }
+
+        cells.forEach((cell, idx) => {
+            cell.addEventListener('input', (e) => {
+                const val = e.target.value.replace(/[^a-zA-Zа-яА-ЯёЁ0-9]/g, '');
+                e.target.value = val ? val.slice(-1).toUpperCase() : '';
+                if (e.target.value && idx < cells.length - 1) {
+                    cells[idx + 1].focus();
+                }
+                checkCodeWord();
+            });
+
+            cell.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !cell.value && idx > 0) {
+                    cells[idx - 1].focus();
+                    cells[idx - 1].value = '';
+                    checkCodeWord();
+                } else if (e.key === 'ArrowLeft' && idx > 0) {
+                    cells[idx - 1].focus();
+                } else if (e.key === 'ArrowRight' && idx < cells.length - 1) {
+                    cells[idx + 1].focus();
+                }
+            });
+
+            cell.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pasted = (e.clipboardData || window.clipboardData).getData('text').trim().toUpperCase();
+                for (let i = 0; i < cells.length; i++) {
+                    if (pasted[i]) {
+                        cells[i].value = pasted[i];
+                    }
+                }
+                const nextIdx = Math.min(pasted.length, cells.length - 1);
+                cells[nextIdx].focus();
+                checkCodeWord();
+            });
+        });
+
+        const targetDate = new Date("2027-01-01T00:00:00").getTime();
+        function updateTimer() {
             const now = new Date().getTime();
             const diff = targetDate - now;
             if (diff > 0) {
@@ -516,24 +1009,31 @@
                 document.getElementById('minutes').innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
                 document.getElementById('seconds').innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
             }
-        }, 1000);
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
 
-        const snowSymbols = ['❄', '❅', '❆', '•'];
-        function createSnowflake() {
+        const snowChars = ['❄', '❅', '❆', '•'];
+        function createSnowflake(initial) {
             const snow = document.createElement('div');
             snow.classList.add('snowflake');
-            snow.innerText = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+            snow.innerText = snowChars[Math.floor(Math.random() * snowChars.length)];
             snow.style.left = Math.random() * 100 + 'vw';
-            snow.style.animationDuration = (Math.random() * 3 + 3.5) + 's';
+            const duration = Math.random() * 4 + 4;
+            snow.style.animationDuration = duration + 's';
+            if (initial) {
+                snow.style.animationDelay = -(Math.random() * duration) + 's';
+            }
             snow.style.fontSize = (Math.random() * 12 + 10) + 'px';
+            snow.style.opacity = (Math.random() * 0.4 + 0.5).toFixed(2);
             document.body.appendChild(snow);
-            setTimeout(() => snow.remove(), 6500);
+            setTimeout(() => snow.remove(), duration * 1000 + 500);
         }
 
-        for (let i = 0; i < 25; i++) {
-            setTimeout(createSnowflake, Math.random() * 2000);
+        for (let i = 0; i < 35; i++) {
+            createSnowflake(true);
         }
-        setInterval(createSnowflake, 110);
+        setInterval(() => createSnowflake(false), 110);
     </script>
 </body>
 </html>
